@@ -2,10 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
-/// Araç komut protokolü (Arduino/ESP32 tarafında eşleşmeli)
-/// "F" = ileri, "B" = geri, "L" = sol, "R" = sağ
-/// "S" = dur, "H" = korna, "W"/"w" = far aç/kapat
-/// "1"-"9" = hız seviyesi
+/// Araç komut protokolü (araç tarafındaki firmware ile eşleşmeli)
+/// Her yazımda tek ASCII karakter gönderilir (bkz. control_screen.dart):
+/// "1" = ileri, "4" = geri, "3" = sol, "2" = sağ, "0" = dur
 class BtService {
   static final BtService _instance = BtService._internal();
   factory BtService() => _instance;
